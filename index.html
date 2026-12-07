@@ -241,7 +241,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-f
 
   <footer>
     <span>Bruce Store · 2026</span>
-    <span>APK compilés sur GitHub</span>
+    <span>APK et logiciels PC hébergés sur GitHub</span>
   </footer>
 </div>
 
@@ -254,7 +254,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-f
     launcher:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="3.25"/></svg>',
     better:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 1-8.5 6"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>',
     left:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2" opacity=".3"/><circle cx="6" cy="18" r="2" opacity=".3"/><circle cx="12" cy="18" r="2" opacity=".3"/><circle cx="18" cy="18" r="2" opacity=".3"/></svg>',
-    lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2.5"/></svg>'
+    lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2.5"/></svg>',
+    blp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-5.5"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></svg>'
   };
   var now=new Date();
   function hh(n){return String(n).padStart(2,'0')}
@@ -265,7 +266,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-f
     launcher:function(){return '<span class="s-blob" style="top:-30px;left:-40px"></span><span class="clock" data-clock>'+hh(now.getHours())+':'+hh(now.getMinutes())+'</span><span class="small" data-date></span><div class="drawer glass"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>'},
     better:function(){return '<span class="s-blob" style="bottom:-40px;right:-50px"></span><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f5f5f3" stroke-width="7" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="82"/></svg><b>1 640<small>/ 2 400 kcal</small></b></div><div class="macros"><div><strong>98 g</strong>prot.</div><div><strong>182 g</strong>gluc.</div><div><strong>51 g</strong>lip.</div></div><span class="pill">Scanner un repas</span><span class="small">Exemple</span>'},
     left:function(){return '<span class="s-blob" style="top:-20px;right:-50px"></span><span class="small">'+y+'</span><div class="dotgrid">'+dots()+'</div><span class="big-n">'+leftDays+'</span><span class="small">jours restants</span>'},
-    lock:function(){return '<span class="s-blob" style="bottom:20px;left:-60px"></span><span class="small" data-longdate></span><div class="lock-t"><span data-h>'+hh(now.getHours())+'</span><span data-m>'+hh(now.getMinutes())+'</span></div><span class="unlock"></span>'}
+    lock:function(){return '<span class="s-blob" style="bottom:20px;left:-60px"></span><span class="small" data-longdate></span><div class="lock-t"><span data-h>'+hh(now.getHours())+'</span><span data-m>'+hh(now.getMinutes())+'</span></div><span class="unlock"></span>'},
+    blp:function(){
+      function g(v,lbl){var t='',n=24;for(var i=0;i<n;i++){var a=(200-220*i/(n-1))*Math.PI/180,r1=i%4?31:28;t+='<line x1="'+(50+r1*Math.cos(a)).toFixed(1)+'" y1="'+(46-r1*Math.sin(a)).toFixed(1)+'" x2="'+(50+38*Math.cos(a)).toFixed(1)+'" y2="'+(46-38*Math.sin(a)).toFixed(1)+'" stroke="'+(i<v*n/100?'#f5f5f3':'rgba(255,255,255,.15)')+'" stroke-width="2" stroke-linecap="round"/>'}
+        return '<div style="text-align:center"><svg viewBox="0 0 100 60" style="width:96px;height:58px">'+t+'<text x="50" y="50" text-anchor="middle" fill="#f5f5f3" font-size="15" font-weight="700">'+v+'%</text></svg><span class="small" style="display:block;margin-top:-4px">'+lbl+'</span></div>'}
+      return '<span class="s-blob" style="top:-30px;right:-50px"></span><span class="small">BLPERFORMANCE</span>'+g(23,'Processeur')+g(61,'Carte graphique')+g(48,'Mémoire')}
   };
   var APPS=[
     {id:'launcher',name:'Liquid Glass',cat:'Écran d\'accueil',tag:'Ton téléphone, version verre.',
@@ -287,9 +292,16 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-f
      kick:'Personnalisation',head:'Un écran verrouillé qui te ressemble.',
      desc:'Remplace l\'horloge de l\'écran verrouillé par des horloges en verre. Tu choisis le style, la graisse et la disposition de l\'heure.',
      feats:['Horloges personnalisables façon Liquid Glass','S\'affiche par-dessus l\'écran verrouillé d\'origine','Pensé pour les téléphones Honor'],
-     tech:['Kotlin','Lock screen','APK'],repo:'liquid-lock',apk:'LiquidLock.apk',solid:true}
+     tech:['Kotlin','Lock screen','APK'],repo:'liquid-lock',apk:'LiquidLock.apk',solid:true},
+    {id:'blp',name:'BLPERFORMANCE',cat:'PC Windows · Jeux',tag:'Ton PC réglé pour le jeu, en un clic.',
+     kick:'Nouveau sur PC',head:'Plus de FPS. Moins de latence.',
+     desc:'Le logiciel d\'optimisation PC de BL Performance : réglages Windows pour le jeu, preset BL PERFORMANCE, résolutions étirées, config Fortnite des pros, conseils d\'overclocking, nettoyage du disque et RGB. Tout s\'annule en un clic.',
+     feats:['Pour Windows 10 et 11 : dézippe, puis lance BLPERFORMANCE.exe','Si Windows affiche une alerte : « Informations complémentaires » puis « Exécuter quand même »','Détecte les optimisations déjà actives et ne les refait pas','Bouton « Revenir à l\'état d\'avant » pour tout annuler'],
+     tech:['Windows','Electron','v1.2.0'],repo:'bruce-store',solid:true,
+     href:'https://github.com/bryanguim/bruce-store/releases/download/blperformance-v1.2.0/BLPERFORMANCE-1.2.0-Windows.zip',
+     src:'https://github.com/bryanguim/bruce-store/releases/tag/blperformance-v1.2.0'}
   ];
-  function url(a){return 'https://github.com/bryanguim/'+a.repo+'/releases/latest/download/'+a.apk}
+  function url(a){return a.href||'https://github.com/bryanguim/'+a.repo+'/releases/latest/download/'+a.apk}
   function icon(a,lg){return '<span class="icon'+(a.solid?' solid':'')+(lg?' lg':'')+'" aria-hidden="true">'+G[a.id]+'</span>'}
   function phone(a){return '<div class="phone" aria-hidden="true"><div class="screen">'+S[a.id]()+'</div></div>'}
   function get(a,big){return '<a class="get'+(big?' big':'')+'" href="'+url(a)+'" target="_blank" rel="noopener noreferrer">'+DL+(big?'Installer':'Obtenir')+'</a>'}
@@ -313,11 +325,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-f
   function open(id){var a=APPS.filter(function(x){return x.id===id})[0];if(!a)return;
     sheet.innerHTML='<div class="sheet-wrap" data-close><div class="sheet glass" role="dialog" aria-modal="true" aria-label="'+a.name+'">'+
       '<div class="grab"></div><button class="close" data-close aria-label="Fermer"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button>'+
-      '<div class="s-top">'+icon(a,true)+'<div class="t"><h3>'+a.name+'</h3><p>'+a.tag+'</p>'+get(a,true)+'</div></div>'+
+      '<div class="s-top">'+icon(a,true)+'<div class="t"><h3'+(a.name.length>11?' style="font-size:.72em"':'')+'>'+a.name+'</h3><p>'+a.tag+'</p>'+get(a,true)+'</div></div>'+
       '<div class="stats"><div><span>Catégorie</span><b>'+a.cat+'</b></div><div><span>Prix</span><b>Gratuit</b></div><div><span>Version</span><b>Dernière</b></div></div>'+
       '<div class="s-body"><div class="copy"><p>'+a.desc+'</p><ul class="feats">'+a.feats.map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul>'+
       '<div class="tags">'+a.tech.map(function(t){return '<span class="tag">'+t+'</span>'}).join('')+'</div>'+
-      '<a class="ghost" href="https://github.com/bryanguim/'+a.repo+'" target="_blank" rel="noopener noreferrer">Code source sur GitHub ↗</a></div>'+phone(a)+'</div></div></div>';
+      '<a class="ghost" href="'+(a.src||'https://github.com/bryanguim/'+a.repo)+'" target="_blank" rel="noopener noreferrer">'+(a.src?'Page de téléchargement sur GitHub ↗':'Code source sur GitHub ↗')+'</a></div>'+phone(a)+'</div></div></div>';
     sheet.hidden=false;document.body.style.overflow='hidden';refresh();sheet.querySelector('.close').focus();}
   function close(){sheet.hidden=true;sheet.innerHTML='';document.body.style.overflow=''}
   document.addEventListener('click',function(e){
