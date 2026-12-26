@@ -1,0 +1,32 @@
+# Construit l'APK Android et l'IPA iPhone sur GitHub, sans Mac.
+# Secrets requis : UNITY_LICENSE, UNITY_EMAIL, UNITY_PASSWORD.
+name: Front Couleur
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  unity:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { include: [ { cible: Android, methode: Android }, { cible: iOS, methode: IOS } ] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with: { projectPath: front-couleur, targetPlatform: "${{ matrix.cible }}", buildMethod: "FrontCouleur.Edition.Installation.${{ matrix.methode }}", allowDirtyBuild: true }
+      - uses: actions/upload-artifact@v4
+        with: { name: "FrontCouleur-${{ matrix.cible }}", path: front-couleur/Builds, if-no-files-found: error }
+  ipa:
+    needs: unity
+    runs-on: macos-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: FrontCouleur-iOS, path: b }
+      - run: |
+          cd b/iOS && chmod -R +x . && xcodebuild -project Unity-iPhone.xcodeproj -scheme Unity-iPhone -configuration Release -sdk iphoneos -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          mkdir Payload && cp -r dd/Build/Products/*-iphoneos/*.app Payload/ && zip -qr "$GITHUB_WORKSPACE/FrontCouleur-non-signe.ipa" Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: FrontCouleur-iPhone-non-signe, path: "*.ipa" }
