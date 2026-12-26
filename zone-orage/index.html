@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Zone Orage</title>
+<meta name="claude:search" content="Zone Orage, un jeu de tir en réalité augmentée pour téléphone. Le joueur lance des éclairs, de la grêle et des bourrasques. En solo il repousse des vagues de nuages grincheux ; à plusieurs, chacun vise ses amis avec la caméra. Look affiche violet orage, jaune citron et corail.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://0.peerjs.com wss://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2a1b3d">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Zone Orage">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icone-180.png"><link rel="icon" href="img/icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="scene"></canvas>
+
+<main id="accueil" class="ecran">
+  <svg class="affiche" viewBox="0 0 400 330" aria-hidden="true">
+    <path fill="#eaff3d" d="M222 168 148 262h42l-30 68 96-92h-44l40-70z"/>
+    <g fill="#a9e4ff"><circle cx="86" cy="250" r="11"/><circle cx="58" cy="296" r="8"/><circle cx="316" cy="246" r="9"/><circle cx="344" cy="292" r="12"/><circle cx="112" cy="304" r="6"/><circle cx="292" cy="300" r="6"/></g>
+    <path fill="#c9b8e8" d="M70 196a50 50 0 0 1-6-99 62 62 0 0 1 98-45 78 78 0 0 1 138 28 58 58 0 0 1 28 116z"/>
+    <path fill="#f3eefc" d="M66 176a42 42 0 0 1 4-78 58 58 0 0 1 96-36 72 72 0 0 1 128 30 48 48 0 0 1 32 84z"/>
+    <path d="M128 100 176 120M268 100l-48 20" stroke="#2a1b3d" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="156" cy="130" r="11" fill="#2a1b3d"/><circle cx="240" cy="130" r="11" fill="#2a1b3d"/>
+    <path d="M166 164q32-24 64 0" fill="none" stroke="#2a1b3d" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="124" cy="150" r="12" fill="#ff5b45" opacity=".55"/><circle cx="274" cy="150" r="12" fill="#ff5b45" opacity=".55"/>
+  </svg>
+  <h1>Zone Orage</h1>
+  <p class="acc">Tes potes sont dans la pièce. Foudroie-les.</p>
+  <label class="champ">Ton nom<input id="nom" maxlength="12" autocomplete="off" autocapitalize="words" enterkeyhint="done"></label>
+  <div id="multi">
+    <button id="creer" class="gros">Créer une partie</button>
+    <div class="ligne"><input id="code" aria-label="Code de la partie" placeholder="Code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="rejoindre">Rejoindre</button></div>
+  </div>
+  <button id="solo">Jouer seul contre les nuages</button>
+  <p id="demo" class="note" hidden>Ici tu essaies le mode solo : glisse le doigt pour viser. La caméra et les parties entre potes marchent sur la version installée.</p>
+  <p class="note">Jouez dans un endroit dégagé, sans courir et loin de la route. Les images de la caméra ne quittent jamais ton téléphone.</p>
+</main>
+
+<main id="salon" class="ecran" hidden>
+  <header><button id="quitter" class="lien">Quitter</button><span id="lien"></span></header>
+  <div class="ticket"><div id="qr"></div><div><small>Code de la partie</small><strong id="codeS">·····</strong><small>Tes potes scannent ce carré avec l'appareil photo.</small></div></div>
+  <ul id="liste"></ul>
+  <button id="scanner">Reconnaître les joueurs</button>
+  <div id="reglages">
+    <div class="choix" id="modes"><button data-v="solo">Chacun pour soi</button><button data-v="equipes">Équipes</button><button data-v="dernier">3 vies</button></div>
+    <div class="choix" id="durees"><button data-v="120">2 min</button><button data-v="180">3 min</button><button data-v="300">5 min</button><button data-v="600">10 min</button></div>
+  </div>
+  <p id="info" class="note"></p>
+  <button id="lancer" class="gros">Lancer la partie</button>
+</main>
+
+<main id="scan" hidden>
+  <header><button id="scanFin" class="lien">Retour au salon</button></header>
+  <div class="bas"><p id="scanTxt">Choisis un joueur, vise son haut, puis garde le doigt appuyé.</p><div id="scanNoms" class="choix"></div><button id="scanGo" class="gros"><i></i><span>Garder appuyé</span></button></div>
+</main>
+
+<main id="jeu" hidden>
+  <div id="haut"><button id="sortir" class="rond petit" aria-label="Quitter la partie"><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button><div id="score"></div><time id="temps"></time></div>
+  <div id="fil" aria-live="polite"></div><div id="annonce"></div>
+  <div id="etatL"></div>
+  <div id="vie"><span id="pv">100</span><div><i></i></div></div>
+  <div id="armes"><button data-a="eclair" aria-label="Éclair"><svg viewBox="0 0 24 24"><path d="M14 2 5 14h6l-2 8 10-13h-6z"/></svg></button><button data-a="grele" aria-label="Grêle"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="4"/><circle cx="17" cy="11" r="3.5"/><circle cx="9" cy="18" r="3"/></svg></button><button data-a="rafale" aria-label="Bourrasque"><svg class="t" viewBox="0 0 24 24"><path d="M2 9h12a3 3 0 1 0-3-3M2 13h17a3 3 0 1 1-3 3M2 17h8a2.5 2.5 0 1 1-2.5 2.5"/></svg></button></div>
+  <button id="recharge"><b id="mun">6</b><span>Recharger</span></button>
+  <button id="bouclier" class="rond" aria-label="Bouclier"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/></svg><b></b></button>
+  <button id="tir" class="rond" aria-label="Tirer"></button>
+  <div id="ko" hidden><h2 id="koT"></h2><p id="koP"></p></div>
+</main>
+
+<main id="fin" class="ecran" hidden><h1 id="finT"></h1><p id="finP" class="acc"></p><ol id="podium"></ol><button id="encore" class="gros">Rejouer</button><button id="maison">Accueil</button></main>
+<div id="alerte" role="alert" hidden></div>
+<script src="regles.js"></script><script src="reseau.js"></script><script src="app.js"></script>
+</body>
+</html>
