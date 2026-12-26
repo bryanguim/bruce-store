@@ -14,14 +14,14 @@ namespace FrontCouleur
     }
     public sealed class Tape : MonoBehaviour, IPointerClickHandler { public Action<Vector2> Fait; public void OnPointerClick(PointerEventData e) => Fait?.Invoke(e.position); }
 
-    /// <summary>Boîte à outils de l'interface. Écran de référence : 1080 x 2160, commandes en bas, sous le pouce.</summary>
+    /// <summary>Boîte à outils de l'interface. Écran de référence : 2160 x 1080, téléphone couché, commandes sous les deux pouces.</summary>
     public sealed class Interface : MonoBehaviour
     {
         public static readonly Color Asphalte = new Color32(27, 30, 33, 255), Beton = new Color32(52, 57, 61, 255), Craie = new Color32(244, 243, 238, 255), Gris = new Color32(168, 173, 176, 255), Orange = new Color32(255, 106, 19, 255), Rouge = new Color32(214, 34, 34, 255), Voile = new Color(.08f, .09f, .1f, .72f);
         public RectTransform Zone { get; private set; } public RectTransform Fond { get; private set; } readonly Dictionary<string, RectTransform> ecrans = new Dictionary<string, RectTransform>(); public string Actuel { get; private set; } Rect sure;
         void Awake()
         {
-            var c = gameObject.AddComponent<Canvas>(); c.renderMode = RenderMode.ScreenSpaceOverlay; var s = gameObject.AddComponent<CanvasScaler>(); s.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; s.referenceResolution = new Vector2(1080, 2160); s.matchWidthOrHeight = .35f; gameObject.AddComponent<GraphicRaycaster>();
+            var c = gameObject.AddComponent<Canvas>(); c.renderMode = RenderMode.ScreenSpaceOverlay; var s = gameObject.AddComponent<CanvasScaler>(); s.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; s.referenceResolution = new Vector2(2160, 1080); s.matchWidthOrHeight = 1; gameObject.AddComponent<GraphicRaycaster>();
             var e = new GameObject("Entrées"); e.transform.SetParent(transform.parent); e.AddComponent<EventSystem>(); e.AddComponent<InputSystemUIInputModule>().AssignDefaultActions(); Fond = Cadre(transform, "Fond"); Zone = Cadre(transform, "Zone sûre");
         }
         void Update()
@@ -34,6 +34,8 @@ namespace FrontCouleur
         /// <summary>Place un élément : ancre (0 à 1), décalage et taille en unités d'écran.</summary>
         public static RectTransform Pose(Component c, float ax, float ay, float x, float y, float l, float h) { var r = (RectTransform)c.transform; r.anchorMin = r.anchorMax = r.pivot = new Vector2(ax, ay); r.anchoredPosition = new Vector2(x, y); r.sizeDelta = new Vector2(l, h); return r; }
         public static RectTransform Large(Component c, float ay, float y, float h, float marge = 60) { var r = (RectTransform)c.transform; r.anchorMin = new Vector2(0, ay); r.anchorMax = new Vector2(1, ay); r.pivot = new Vector2(.5f, ay); r.anchoredPosition = new Vector2(0, y); r.sizeDelta = new Vector2(-2 * marge, h); return r; }
+        /// <summary>Place un élément entre deux fractions de la largeur (0 à 1), avec une marge de chaque côté.</summary>
+        public static RectTransform Bande(Component c, float x0, float x1, float ay, float y, float h, float g = 14, float d = 14) { var r = (RectTransform)c.transform; r.anchorMin = new Vector2(x0, ay); r.anchorMax = new Vector2(x1, ay); r.pivot = new Vector2(.5f, ay); r.offsetMin = new Vector2(g, ay > .5f ? y - h : y); r.offsetMax = new Vector2(-d, ay > .5f ? y : y + h); return r; }
         public static Text Texte(Transform p, string t, int taille, Color c, TextAnchor a = TextAnchor.MiddleLeft, bool titre = false)
         {
             var x = Cadre(p, "Texte").gameObject.AddComponent<Text>(); x.font = titre ? Matieres.Titre : Matieres.Texte; x.text = t; x.fontSize = taille; x.color = c; x.alignment = a; x.raycastTarget = false; x.horizontalOverflow = HorizontalWrapMode.Wrap; x.verticalOverflow = VerticalWrapMode.Overflow; x.supportRichText = false; x.lineSpacing = .95f; return x;

@@ -142,6 +142,9 @@ namespace FrontCouleur
             pos = normale = Vector3.zero; return false;
         }
         /// <summary>Le centre de l'écran de ce téléphone, vu dans son propre monde.</summary>
-        public void MonRepere(out Vector3 pos, out Vector3 normale) { var t = Cam.transform; pos = t.position - t.up * .055f - t.forward * .008f; normale = -t.forward; }
+        public void MonRepere(out Vector3 pos, out Vector3 normale) {
+            // Téléphone couché : l'objectif est à un bout, du côté du haut de l'appareil.
+            var t = Cam.transform; float s = Screen.orientation == ScreenOrientation.LandscapeRight ? -1 : 1; pos = t.position + t.right * (.055f * s) - t.up * (.018f * s) - t.forward * .008f; normale = -t.forward;
+        }
     }
 }

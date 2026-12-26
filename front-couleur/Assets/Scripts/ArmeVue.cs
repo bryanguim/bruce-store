@@ -57,7 +57,7 @@ namespace FrontCouleur
             Ouverture = Mathf.Lerp(Ouverture, 0, dt * 7); recul = Mathf.Lerp(recul, 0, dt * 13); entre = Mathf.Lerp(entre, 0, dt * 9);
             if (!pris) { avant = cam.rotation; pris = true; } var d = (Quaternion.Inverse(avant) * cam.rotation).eulerAngles; avant = cam.rotation;
             bal = Vector2.Lerp(bal, new Vector2(Mathf.Clamp(Mathf.DeltaAngle(0, d.y), -4, 4), Mathf.Clamp(Mathf.DeltaAngle(0, d.x), -4, 4)), dt * 10);
-            float cote = Progression.Gaucher ? -1 : 1, a = EnRecharge ? Mathf.Sin(Mathf.Clamp01(Avancement) * Mathf.PI) : 0, s = Mathf.Sin(Time.time * 1.7f) * .0015f; Vector3 b = Index == 0 ? new Vector3(.03f, -.105f, .4f) : Index == 1 ? new Vector3(.032f, -.12f, .52f) : new Vector3(.03f, -.135f, .5f);
+            float cote = Progression.Gaucher ? -1 : 1, a = EnRecharge ? Mathf.Sin(Mathf.Clamp01(Avancement) * Mathf.PI) : 0, s = Mathf.Sin(Time.time * 1.7f) * .0015f; Vector3 b = Index == 0 ? new Vector3(.1f, -.115f, .36f) : Index == 1 ? new Vector3(.12f, -.13f, .45f) : new Vector3(.125f, -.145f, .45f);
             transform.localPosition = new Vector3(b.x * cote - bal.x * .003f, b.y + s + bal.y * .003f - entre * .16f - a * .03f, b.z - recul * .045f); transform.localRotation = Quaternion.Euler(-recul * 5 + a * 22 + entre * 35 - bal.y * .8f, -cote * 4 - bal.x * 1.2f, a * -18 * cote - bal.x);
             chargeurs[Index].localPosition = (Index == 2 ? Vector3.up : Vector3.down) * (a * .13f);
         }
